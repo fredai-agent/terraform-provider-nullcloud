@@ -118,3 +118,5 @@ make build    # cross-compile for all platforms into dist/
 make install  # build and install for local OS/arch
 make test     # run unit tests
 ```
+
+Policy plugin tests and `tfpolicy` checks are separate from `make test`. See the [policy example](examples/policy/).
