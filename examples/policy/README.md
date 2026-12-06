@@ -20,7 +20,7 @@ Install [Terraform >= 1.16.0](https://developer.hashicorp.com/terraform/install)
 | Go (source builds only) | `go version go1.27.4 darwin/arm64`; module requires Go >= 1.27.1 |
 | Policy-plugin framework | `github.com/hashicorp/terraform-policy-plugin-framework v0.1.1` |
 | Real provider schema | `registry.terraform.io/we-work-in-the-cloud/nullcloud` **0.6.0**, acquired by tfpolicy from the published provider |
-| Release packaging | GoReleaser **2.20.2** |
+| Release packaging | GoReleaser 2, unpinned. CI uses the action default `~> v2` |
 
 Both policies pin provider 0.6.0: omitting the version can select the oldest published schema. A cold-cache run with an empty Terraform CLI configuration downloaded the published 0.6.0 provider and cached its real `darwin_arm64` schema. Real `tfpolicy validate` reported `Acquiring schemas for 1 provider(s) declared in required_providers...` and `Success! Terraform policies validated successfully.` Both region cases and all three CRN cases passed `tfpolicy test`, including expected violations. The registered-function Go tests and `go vet ./...` passed with framework v0.1.1, including non-string and null argument diagnostics.
 
@@ -112,7 +112,7 @@ Copy the policies and matching executable into **your policy VCS repository**, p
 
 ## Release packaging checks
 
-From the provider repository root, with GoReleaser 2.20.2, Go, and Python 3 installed:
+From the provider repository root, with GoReleaser 2, Go, and Python 3 installed:
 
 ```sh
 goreleaser check

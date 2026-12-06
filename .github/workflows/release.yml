@@ -38,12 +38,10 @@ jobs:
       - name: Check release configuration
         uses: goreleaser/goreleaser-action@v6
         with:
-          version: v2.20.2
           args: check
       - name: Package non-publishing snapshot
         uses: goreleaser/goreleaser-action@v6
         with:
-          version: v2.20.2
           args: release --snapshot --clean --skip=publish,sign
       - name: Verify release archives and checksums
         run: python3 examples/policy/test_release.py
@@ -72,7 +70,6 @@ jobs:
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v6
         with:
-          version: v2.20.2
           args: release --clean
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
