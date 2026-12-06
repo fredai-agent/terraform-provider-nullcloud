@@ -64,7 +64,7 @@ Run the query with `terraform query`. See [list-resource examples](examples/list
 
 ## Terraform Policy example
 
-The experimental [policy example](examples/policy/) enforces bucket region and CRN rules with local mock tests and a standalone custom-function plugin. Precompiled `nullcloud-policy` release assets are separate from provider installation ZIPs. Local policy testing requires Terraform >= 1.16.0 and tfpolicy; ordinary provider usage is unchanged.
+The [policy example](examples/policy/) enforces bucket region and CRN rules with local mock tests and a standalone custom-function plugin. Precompiled `nullcloud-policy` release assets are separate from provider installation ZIPs. Local policy testing requires Terraform >= 1.16.0 and tfpolicy; ordinary provider usage is unchanged.
 
 ## Resource Lifecycle
 

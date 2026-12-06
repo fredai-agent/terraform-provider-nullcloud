@@ -1,6 +1,6 @@
 # NullCloud Terraform Policy example
 
-> **Experimental, not for production.** Terraform Policy and the pinned policy-plugin framework are experimental; HashiCorp does not support this framework for production use. This example does not change the Terraform provider or register a Terraform provider function.
+This example does not change the Terraform provider or register a Terraform provider function.
 
 Two independent resource policies demonstrate:
 
