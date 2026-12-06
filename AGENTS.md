@@ -32,7 +32,8 @@ internal/
     instance_action.go         # Action: nullcloud_instance_action (start/stop/restart)
     provider.go                # Registers all resources, data sources, and actions
 docs/resources/   # Generated docs (do not hand-edit; regenerate with tfplugindocs)
-examples/         # Example .tf files referenced by docs
+examples/         # Example .tf files referenced by generated docs
+examples/policy/  # Standalone tfpolicy example and separate policy-plugin module
 ```
 
 ## Keeping provider and backend in sync
@@ -96,8 +97,13 @@ Whenever you make a structural change, update these files before closing the tas
 | New action | `README.md` (Actions table), `AGENTS.md` internal structure |
 | New field on a type | No README change needed; regenerate docs with `make docs` |
 | Renamed / removed resource, data source, or action | Same files as the corresponding "new" row — remove or rename the old entries |
+| Terraform Policy example | `README.md`, `changelog.md`, `AGENTS.md`, and `examples/policy/README.md`. Do not regenerate `docs/` unless the provider schema changes |
 
 The goal: a reader of either `README.md` or `AGENTS.md` should be able to understand the current state of the provider without reading the code.
+
+## Terraform Policy example
+
+`examples/policy/` is a standalone Terraform Policy demonstration, not a Terraform provider function or part of provider startup. Its plugin lives in a separate Go module under `examples/policy/plugins/src/nullcloud/`; root `make test` and `go test ./...` do not run it. Run `go test ./...` and `go vet ./...` in that module, then follow `examples/policy/README.md` for `tfpolicy` commands and release packaging checks. GoReleaser publishes separate versioned `nullcloud-policy` archives alongside (not inside) provider installation archives; the plugin uses the same release version and signed checksum manifest. Record the example in `changelog.md`. Ordinary provider users do not need tfpolicy or the plugin.
 
 ## Resource schema conventions
 
@@ -125,7 +131,16 @@ make build      # cross-compiles for all platforms into dist/
 make install    # installs into ~/.terraform.d/plugins for local testing
 ```
 
-Always run `make test` in both this repo and `backend-nullcloud/` before considering a change complete.
+The policy plugin is not included in `make test`. From `examples/policy/plugins/src/nullcloud/`:
+
+```sh
+go test ./...
+go vet ./...
+```
+
+`tfpolicy validate` and `tfpolicy test` commands are in `examples/policy/README.md`.
+
+Always run `make test` in both this repo and `backend-nullcloud/` before considering a change complete. When the policy example changes, also run the plugin module tests above.
 
 ## Docs
 
